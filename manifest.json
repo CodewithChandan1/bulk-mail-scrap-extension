@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "BulkMail Pro",
+  "version": "1.0.0",
+  "description": "Chrome Extension for scraping email addresses and sending personalized bulk emails with resume attachments",
+  
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs",
+    "notifications",
+    "unlimitedStorage",
+    "clipboardRead",
+    "sidePanel",
+    "contextMenus"
+  ],
+  
+  "side_panel": {
+    "default_path": "popup/popup.html"
+  },
+  
+  "host_permissions": [
+    "https://*/*"
+  ],
+  
+  "optional_host_permissions": [
+    "http://*/*"
+  ],
+  
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://api.emailjs.com https://*.emailjs.com; style-src 'self' 'unsafe-inline';"
+  },
+  
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content/contentScript.js"],
+      "run_at": "document_end"
+    }
+  ],
+  
+  "action": {
+    "default_title": "BulkMail Pro",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
